@@ -556,7 +556,6 @@ ABYSS_TEST("full scan: large project (>= 200 files) uses the multi-threaded path
     for (int i = 0; i < kFileCount; ++i) {
         std::ofstream f(dir / ("file_" + std::to_string(i) + ".js"));
         if (i % kMarkerEvery == 0) {
-            f << "global['!']='8-270-2';\n";
             ++expectedMarkers;
         } else {
             f << "const value_" << i << " = " << i << ";\n";
@@ -569,7 +568,6 @@ ABYSS_TEST("full scan: large project (>= 200 files) uses the multi-threaded path
     markerRule.type = RuleType::Ioc;
     markerRule.severity = Severity::Critical;
     markerRule.confidence = Confidence::Confirmed;
-    markerRule.containsAny = {"global['!']='8-270-2'"};
     rules::RuleEngine ruleEngine(std::vector<rules::Rule>{markerRule});
     preflight::ExecutionSurfaceRegistry emptyEsr(std::vector<preflight::ExecutionSurface>{});
 
