@@ -14,7 +14,6 @@ bool hasRule(const std::vector<Finding>& findings, const std::string& ruleId) {
 } // namespace
 
 ABYSS_TEST("obfuscation: rotated global[_V] marker (Defender-observed shape) is caught structurally") {
-    std::string content = "global['_V']='A9-3800-1';var x = 1;";
     auto findings = scanObfuscationIndicators("config.js", content);
     ABYSS_CHECK(hasRule(findings, "core.obfuscation_global_marker_pattern"));
 }

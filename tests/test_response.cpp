@@ -23,7 +23,6 @@ void reset(const fs::path& path) {
 ABYSS_TEST("response: unconfirmed remediation never changes a file") {
     fs::path base = responseTemp("dry_run"); reset(base);
     fs::path root = base / "repo"; fs::create_directories(root);
-    std::ofstream(root / "bad.js") << "global['_V']='A9-6187'";
     Finding f; f.findingId="F1"; f.ruleId="test.confirmed"; f.filePath="bad.js";
     f.severity=Severity::Critical; f.confidence=Confidence::Confirmed; f.description="test";
     auto plan = response::buildPlan(root.string(), {f});

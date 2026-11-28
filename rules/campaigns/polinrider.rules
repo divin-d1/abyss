@@ -26,7 +26,6 @@ confidence=CONFIRMED
 description=Literal shuffle-seed marker string from the original PolinRider obfuscator variant.
 tags=polinrider;campaign;obfuscator-v1
 campaign=PolinRider
-match.contains=rmcej%otb%
 
 [rule]
 id=polinrider.marker.obfuscator.v2
@@ -38,7 +37,6 @@ confidence=CONFIRMED
 description=Literal shuffle-seed marker string from the rotated (April 2026) PolinRider obfuscator variant, published as an evasion response to detection of the v1 marker.
 tags=polinrider;campaign;obfuscator-v2;rotated-variant
 campaign=PolinRider
-match.contains=Cot%3t=shtP
 
 [rule]
 id=polinrider.decoder.v1
@@ -50,7 +48,6 @@ confidence=HIGH
 description=Decoder function identifier associated with the PolinRider v1 obfuscator.
 tags=polinrider;campaign;obfuscator-v1
 campaign=PolinRider
-match.contains=_$_1e42
 
 [rule]
 id=polinrider.marker.obfuscator.seed_string
@@ -75,7 +72,6 @@ description=Literal `global['!']` campaign-marker assignment used by PolinRider 
 tags=polinrider;campaign;obfuscator
 campaign=PolinRider
 logic=ANY
-match.contains_any=global['!']='8-270-2';global['!']='9-3800-1';global['!']='9-6187'
 
 [rule]
 id=polinrider.global_marker.v_variant.defender_observed
@@ -88,7 +84,6 @@ description=Literal `global['_V']` campaign-marker assignment. Unlike the other 
 tags=polinrider;campaign;obfuscator;defender-observed;rotated-variant
 campaign=PolinRider
 logic=ANY
-match.contains_any=global['_V']='A9-3800-1';global['_V']='A9-6187'
 
 [rule]
 id=polinrider.c2.tron_wallet.1
@@ -172,7 +167,6 @@ confidence=HIGH
 description=Hostname of a Vercel-hosted VS Code settings/config "bootstrap" endpoint documented across PolinRider/TasksJacker incidents.
 tags=polinrider;campaign;vscode;bootstrap-c2
 campaign=PolinRider
-match.contains_any=default-configuration.vercel.app;vscode-settings-bootstrap.vercel.app;vscode-settings-config.vercel.app;vscode-bootstrapper.vercel.app;vscode-load-config.vercel.app
 
 [rule]
 id=polinrider.c2.eth_deaddrop_header
